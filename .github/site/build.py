@@ -17,6 +17,7 @@ INSTA = "https://www.instagram.com/staywell2026/"
 TODAY = datetime.date.today().isoformat()
 BLOG_DATE = "2026-12-31"
 
+POSTS = sorted((HERE / "blog").glob("*.md"))  # unpublished posts wait in drafts/; move one to blog/ to publish it
 F = ("Features", "/features")
 PAGES = {  # file: (path, breadcrumb trail, title, description)
  "home": ("/", [], "StayWell: Share the Load | Household Management App for iPhone & Android",
@@ -50,7 +51,7 @@ NAV = [("Features", "/features"), ('Village <span class="nav-tag soon" data-soon
        ("Couples", "/couples"), ("On your own", "/on-your-own"), ("Pricing", "/pricing"), ("Our story", "/our-story"), ("FAQ", "/faq")]
 FOOT = [("Features", [("Meal planner", "/meal-planner"), ("Grocery list", "/grocery-list-app"), ("Chores", "/chore-app"), ("Family calendar", "/family-calendar"), ("Pantry tracker", "/pantry-tracker"), ("Village", "/village")]),
         ("Who it's for", [("Couples", "/couples"), ("On your own", "/on-your-own"), ("Families", "/village")]),
-        ("StayWell", [("Pricing", "/pricing"), ("Our story", "/our-story"), ("FAQ", "/faq"), ("Blog", "/blog/")]),
+        ("StayWell", [("Pricing", "/pricing"), ("Our story", "/our-story"), ("FAQ", "/faq")]+ ([("Blog", "/blog/")] if POSTS else [])),
         ("Help", [("Support", "/support"), ("Privacy", "/privacy"), ("Terms", "/terms"), ("Instagram", INSTA)])]
 LOGO = '<svg class="logo%s" viewBox="-8 -6 140 192" fill="none" stroke="currentColor" stroke-width="%s" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M89.5 120.9 L89.5 69.5 L28.0 8.0 L28.0 178.3 L122.8 178.3 L122.8 63.1 L61.0 1.3 L41.1 21.1"/><path d="M0.9 178.3 L0.9 61.4 L28.0 34.3"/><path d="M48.9 178.3 L48.9 136.0 L74.2 136.0 L74.8 178.3"/></svg>'
 SYMBOLS = '''<svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -196,7 +197,7 @@ def main():
     for n, (path, trail, title, desc) in PAGES.items():
         write("index.html" if n == "home" else n + ".html", path, trail, title, desc, (HERE / "pages" / f"{n}.html").read_text(), og(n), ld_app() if n == "home" else ())
     posts = []
-    for f in sorted((HERE / "blog").glob("*.md")):
+    for f in POSTS:
         head, text = re.match(r"(?s)---\n(.*?)\n---\n(.*)", f.read_text()).groups()
         m = dict(l.split(": ", 1) for l in head.split("\n")); text = re.sub(r"^\s*# .*\n", "", text)
         date = m.get("date", BLOG_DATE); d = datetime.date.fromisoformat(date); posts.append((date, f.stem, m))
@@ -213,7 +214,7 @@ def main():
              "author": [{"@type": "Person", "name": "Cody Trautman"}, {"@type": "Person", "name": "Emma Trautman"}], "publisher": {"@type": "Organization", "name": "StayWell", "url": SITE + "/"},
              "mainEntityOfPage": SITE + path, "image": SITE + og(f.stem)}], kind="article")
     cards = "\n".join(f'        <a class="teaser" href="/blog/{s}"><h2>{esc(m["title"])}</h2><p>{esc(m["summary"])}</p><span class="go">Read →</span></a>' for _, s, m in sorted(posts, reverse=True))
-    write("blog/index.html", "/blog/", ["Blog"], "The StayWell Blog: Sharing the Load at Home", "Practical ideas from Cody and Emma on meals, chores and running a home together.",
+    if posts: write("blog/index.html", "/blog/", ["Blog"], "The StayWell Blog: Sharing the Load at Home", "Practical ideas from Cody and Emma on meals, chores and running a home together.",
           f'''  <section class="page-hero"><div class="wrap"><p class="eyebrow">Blog</p><h1>Sharing the load, <span class="mark">at home.</span></h1><p class="lede">Practical ideas from Cody and Emma on meals, chores and running a home together.</p></div></section>
   <section style="padding-top:24px"><div class="wrap"><div class="teasers two">
 {cards}
