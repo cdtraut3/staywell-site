@@ -36,6 +36,8 @@ PAGES = {  # file: (path, breadcrumb trail, title, description)
   "One shared calendar for the whole house. Pencil in a plan, and your partner gets notified right away and confirms they've seen it."),
  "pantry-tracker": ("/pantry-tracker", [F, "Pantry tracker"], "Pantry Inventory App That Fills Your Grocery List | StayWell",
   "Mark essentials as stocked, low or out. Anything low or out goes straight onto your shared grocery list, so you never run out of the basics."),
+ "deliveries-and-subscriptions": ("/deliveries-and-subscriptions", [F, "Deliveries & subscriptions"], "Subscription and Delivery Organizer App | StayWell",
+  "Keep every delivery and subscription in one shared list. See what's coming, get reminders before it arrives and manage each one in a tap, on iPhone and Android."),
  "village": ("/village", ["Village"], "Village: A Care Card App for Sitters and Grandparents | StayWell",
   "Give sitters and grandparents one always-current care card with routines, allergies and contacts. A text link and PIN, no app needed for sitters."),
  "couples": ("/couples", ["Couples"], "The App for Couples Who Share the Household Load | StayWell",
@@ -51,7 +53,7 @@ PAGES = {  # file: (path, breadcrumb trail, title, description)
 }
 NAV = [("Features", "/features"), ('Village <span class="nav-tag soon" data-soon="Jan 1" data-live="New">Jan 1</span>', "/village"),
        ("Couples", "/couples"), ("On your own", "/on-your-own"), ("Pricing", "/pricing"), ("Our story", "/our-story"), ("FAQ", "/faq")]
-FOOT = [("Features", [("Meal planner", "/meal-planner"), ("Grocery list", "/grocery-list-app"), ("Chores", "/chore-app"), ("Family calendar", "/family-calendar"), ("Pantry tracker", "/pantry-tracker"), ("Village", "/village")]),
+FOOT = [("Features", [("Meal planner", "/meal-planner"), ("Grocery list", "/grocery-list-app"), ("Chores", "/chore-app"), ("Family calendar", "/family-calendar"), ("Pantry tracker", "/pantry-tracker"), ("Deliveries & subscriptions", "/deliveries-and-subscriptions"), ("Village", "/village")]),
         ("Who it's for", [("Couples", "/couples"), ("On your own", "/on-your-own"), ("Families", "/village")]),
         ("StayWell", [("Pricing", "/pricing"), ("Our story", "/our-story"), ("FAQ", "/faq")]+ ([("Blog", "/blog/")] if POSTS else [])),
         ("Help", [("Support", "/support"), ("Privacy", "/privacy"), ("Terms", "/terms"), ("Instagram", INSTA)])]

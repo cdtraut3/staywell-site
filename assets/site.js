@@ -5,6 +5,7 @@
     const go = () => { const to = moved[location.hash.slice(1)]; if (to) location.replace(to); };
     go(); addEventListener("hashchange", go);
   }
+  if (location.pathname.startsWith("/features") && location.hash === "#deliveries") location.replace("/deliveries-and-subscriptions");
   // Village launch: "Coming January 1" copy becomes "New". Change the date here if it moves.
   const LAUNCH = new Date(2027, 0, 1);
   if (new Date() >= LAUNCH) document.querySelectorAll("[data-live]").forEach(e => { e.textContent = e.dataset.live; });
