@@ -7,13 +7,15 @@ In page bodies: {{img name|alt}} is /img/name.webp, {{stores}} is the two downlo
 {{soon before|after}} switches on LAUNCH in assets/site.js. FAQ and breadcrumb data for search
 engines is generated from what's on the page, so it always matches.
 """
-import datetime, html, json, pathlib, re, struct
+import datetime, hashlib, html, json, pathlib, re, struct
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
 SITE = "https://staywellsharetheload.com"
 IOS = "https://apps.apple.com/us/app/staywell-share-the-load/id6784473745"
 PLAY = "https://play.google.com/store/apps/details?id=com.staywellsharetheload.app"
 INSTA = "https://www.instagram.com/staywell2026/"
+# A new address whenever the file changes, so browsers never pair a new page with old styling.
+ASSET = lambda n: f"/assets/{n}?v=" + hashlib.md5((ROOT / "assets" / n).read_bytes()).hexdigest()[:8]
 TODAY = datetime.date.today().isoformat()
 BLOG_DATE = "2026-12-31"
 
@@ -136,8 +138,8 @@ def render(path, trail, title, desc, body, og, extra=(), kind="website"):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Outfit:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="/assets/site.css">
-<script src="/assets/site.js" defer></script>
+<link rel="stylesheet" href="{ASSET('site.css')}">
+<script src="{ASSET('site.js')}" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
