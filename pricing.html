@@ -59,72 +59,50 @@
 
   <section style="padding-top:24px">
     <div class="wrap">
-      <div class="plans">
-        <div class="plan">
-          <h3>StayWell</h3>
-          <p class="price">Free</p>
-          <p class="fine">For you and one partner, synced on both phones. You do the planning yourself.</p>
-          <ul class="checks">
-            <li>Add recipes to your cookbook by hand</li>
-            <li>Plan your meals yourself</li>
-            <li>Build shopping lists by hand</li>
-            <li>Pantry: stocked, low or out, with low and out items added to your list</li>
-            <li>Save the prices you pay, and see what you've spent and what's left of your budget</li>
-            <li>Swap meals yourself</li>
-            <li>Share recipes with friends and family</li>
-            <li>Coming: deliveries and subscriptions</li>
-            <li>Chores and calendar</li>
-          </ul>
-          <p class="fine">Want StayWell to help you plan, or bring in the rest of your household? That's Pro.</p>
-          <div class="cta-row"><a class="btn btn-primary" href="https://apps.apple.com/us/app/staywell-share-the-load/id6784473745" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#apple"/></svg>Download on the App Store</a><a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.staywellsharetheload.app" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#play"/></svg>Get it on Google Play</a></div>
-        </div>
-
-        <div class="plan featured">
-          <h3>StayWell Pro</h3>
-          <div class="bill" role="group" aria-label="Billing">
-            <button type="button" id="bill-yr" aria-pressed="true">Annual <span class="save">Save 35%</span></button>
-            <button type="button" id="bill-mo" aria-pressed="false">Monthly</button>
-          </div>
-          <p class="price" id="pro-price">$8.33<small>/month</small></p>
-          <p class="per" id="pro-per">Billed yearly at $99.99</p>
-          <p class="note">Unlock everything to get the most out of StayWell:</p>
-          <ul class="checks">
-            <li>Weekly meal plans made for you</li>
-            <li>Smart meal swaps and plan regeneration</li>
-            <li>Shopping list that fills itself from your plan</li>
-            <li>Scan recipes from cookbook photos, or import your favorites from any link</li>
-            <li>Snack plans for each household member</li>
-            <li><span><span class="soon" data-soon="Village, from January 1:" data-live="Village:">Village, from January 1:</span> share your kids' care card with sitters and caregivers, who never pay</span></li>
-            <li>Your whole household, synced on everyone's phone, with no limit</li>
-            <li>Cart and shopping estimates</li>
-            <li>Reference photos for pantry and shopping items</li>
-          </ul>
-          <div class="cta-row"><a class="btn btn-primary" href="https://apps.apple.com/us/app/staywell-share-the-load/id6784473745" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#apple"/></svg>Download on the App Store</a><a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.staywellsharetheload.app" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#play"/></svg>Get it on Google Play</a></div>
-          <p class="trial" id="pro-trial">Plans starting from $8.33/month · 1‑month free trial · Cancel anytime</p>
-        </div>
-      </div>
+      <table class="pt" role="table" aria-label="Compare plans">
+        <thead role="rowgroup"><tr role="row">
+          <th scope="col" role="columnheader" class="pt-lead"><span class="fine">Compare plans</span></th>
+          <th scope="col" role="columnheader">
+            <h2>StayWell</h2>
+            <p class="price">Free</p>
+            <p class="fine">For you and one partner, synced on both phones. You do the planning yourself.</p>
+          </th>
+          <th scope="col" role="columnheader" class="pt-pro">
+            <h2>StayWell Pro</h2>
+            <p class="price" id="pro-price">$8.33<small>/month</small></p>
+            <p class="per" id="pro-per">Billed yearly at $99.99</p>
+            <div class="bill" role="group" aria-label="Billing">
+              <button type="button" id="bill-yr" aria-pressed="true">Annual <span class="save">Save 35%</span></button>
+              <button type="button" id="bill-mo" aria-pressed="false">Monthly</button>
+            </div>
+            <p class="note">Unlock everything to get the most out of StayWell.</p>
+          </th>
+        </tr></thead>
+        <tbody role="rowgroup">
+          <tr role="row"><th scope="row" role="rowheader">Who's included</th><td role="cell">You and one partner, synced on both phones</td><td role="cell" class="pt-pro">Your whole household, synced on everyone's phone, with no limit</td></tr>
+          <tr role="row"><th scope="row" role="rowheader">Meal planning</th><td role="cell">Plan your meals yourself</td><td role="cell" class="pt-pro">Weekly meal plans made for you</td></tr>
+          <tr role="row"><th scope="row" role="rowheader">Swaps</th><td role="cell">Swap meals yourself</td><td role="cell" class="pt-pro">Smart meal swaps and plan regeneration</td></tr>
+          <tr role="row"><th scope="row" role="rowheader">Shopping list</th><td role="cell">Build shopping lists by hand</td><td role="cell" class="pt-pro">Shopping list that fills itself from your plan</td></tr>
+          <tr role="row"><th scope="row" role="rowheader">Grocery budget</th><td role="cell">Save the prices you pay, and see what you've spent and what's left of your budget</td><td role="cell" class="pt-pro">Plus cart and shopping estimates</td></tr>
+          <tr role="row"><th scope="row" role="rowheader">Cookbook</th><td role="cell">Add recipes to your cookbook by hand</td><td role="cell" class="pt-pro">Scan recipes from cookbook photos, or import your favorites from any link</td></tr>
+          <tr role="row"><th scope="row" role="rowheader">Pantry</th><td role="cell">Stocked, low or out, with low and out items added to your list</td><td role="cell" class="pt-pro">Plus reference photos for pantry and shopping items</td></tr>
+          <tr role="row"><th scope="row" role="rowheader">Share recipes with friends and family</th><td role="cell"><span class="yes" role="img" aria-label="Included"></span></td><td role="cell" class="pt-pro"><span class="yes" role="img" aria-label="Included"></span></td></tr>
+          <tr role="row"><th scope="row" role="rowheader">Chores and calendar</th><td role="cell"><span class="yes" role="img" aria-label="Included"></span></td><td role="cell" class="pt-pro"><span class="yes" role="img" aria-label="Included"></span></td></tr>
+          <tr role="row"><th scope="row" role="rowheader">Coming: deliveries and subscriptions</th><td role="cell"><span class="yes" role="img" aria-label="Included"></span></td><td role="cell" class="pt-pro"><span class="yes" role="img" aria-label="Included"></span></td></tr>
+          <tr role="row"><th scope="row" role="rowheader">Snacks</th><td role="cell"><span class="no" role="img" aria-label="Not included">—</span></td><td role="cell" class="pt-pro">Snack plans for each household member</td></tr>
+          <tr role="row"><th scope="row" role="rowheader">Village</th><td role="cell"><span class="no" role="img" aria-label="Not included">—</span></td><td role="cell" class="pt-pro"><span class="soon" data-soon="From January 1: share" data-live="Share">From January 1: share</span> your kids' care card with sitters and caregivers, who never pay</td></tr>
+        </tbody>
+        <tfoot role="rowgroup"><tr role="row">
+          <td role="cell" class="pt-lead"></td>
+          <td role="cell"><p class="fine">Want StayWell to help you plan, or bring in the rest of your household? That's Pro.</p><div class="cta-row"><a class="btn btn-primary" href="https://apps.apple.com/us/app/staywell-share-the-load/id6784473745" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#apple"/></svg>Download on the App Store</a><a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.staywellsharetheload.app" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#play"/></svg>Get it on Google Play</a></div></td>
+          <td role="cell" class="pt-pro"><p class="trial" id="pro-trial">Plans starting from $8.33/month · 1‑month free trial · Cancel anytime</p><div class="cta-row"><a class="btn btn-primary" href="https://apps.apple.com/us/app/staywell-share-the-load/id6784473745" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#apple"/></svg>Download on the App Store</a><a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=com.staywellsharetheload.app" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#play"/></svg>Get it on Google Play</a></div></td>
+        </tr></tfoot>
+      </table>
       <div class="assure"><span>Free for you and one partner</span><span>One Pro subscription covers your whole household</span><span>Cancel anytime</span><span>iPhone and Android</span></div>
       <p class="fine" style="margin-top:20px">Have a question about billing? <a href="/faq">See the FAQ</a>.</p>
     </div>
   </section>
 
-  <section class="features">
-    <div class="wrap">
-      <div class="head"><h2>Compare plans, <span class="mark">side by side</span></h2></div>
-      <div class="cmp-wrap" tabindex="0" role="region" aria-label="Compare plans"><table class="cmp">
-        <thead><tr><th scope="col"><span class="fine">What you get</span></th><th scope="col">StayWell<br><span class="fine">Free</span></th><th scope="col">StayWell Pro<br><span class="fine">From $8.33/month</span></th></tr></thead>
-        <tbody>
-          <tr><th scope="row">Who's included</th><td>You and one partner</td><td>Your whole household, no limit</td></tr>
-          <tr><th scope="row">Meal planning</th><td>Plan and swap meals yourself</td><td>Weekly plans made for you, with smart swaps</td></tr>
-          <tr><th scope="row">Grocery list</th><td>Build it by hand, save prices, track your budget</td><td>Fills itself from your plan, with cart estimates and item photos</td></tr>
-          <tr><th scope="row">Pantry, chores, calendar and Coming</th><td>Included</td><td>Included, plus pantry reference photos</td></tr>
-          <tr><th scope="row">Recipes</th><td>Add by hand and share</td><td>Plus scan cookbook pages and import from links</td></tr>
-          <tr><th scope="row">Snack plans</th><td><span aria-label="Not included">—</span></td><td>For each household member</td></tr>
-          <tr><th scope="row">Village for sitters and caregivers</th><td><span aria-label="Not included">—</span></td><td><span class="soon" data-soon="Included, from January 1" data-live="Included. Caregivers never pay">Included, from January 1</span></td></tr>
-        </tbody>
-      </table></div>
-    </div>
-  </section>
   <section>
     <div class="wrap"><div class="faq">
       <h2 style="margin-bottom:20px">Questions</h2>

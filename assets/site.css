@@ -530,12 +530,6 @@ a.card{transition:transform .15s ease,border-color .15s ease}a.card:hover{transf
 .related a{border:1.5px solid var(--line);background:var(--surface);border-radius:999px;padding:10px 18px;font-weight:600;text-decoration:none}
 .related a:hover{border-color:var(--accent);color:var(--accent)}
 .who-card a{margin-top:auto;font-weight:600}
-.cmp-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:24px;background:var(--surface)}
-.cmp{width:100%;min-width:560px;border-collapse:collapse;text-align:left}
-.cmp th,.cmp td{padding:16px 20px;border-top:1px solid var(--line);vertical-align:top}
-.cmp thead th{border-top:0;font-family:var(--display);font-weight:400;font-size:1.5rem;line-height:1.1}
-.cmp tbody th{font-weight:600;width:26%}.cmp td{color:var(--muted)}
-.cmp td:last-child,.cmp th:last-child{background:var(--soft);color:var(--ink)}
 .post{max-width:720px;padding-block:clamp(28px,4vw,48px) 72px;display:flex;flex-direction:column;gap:18px;font-size:1.08rem;line-height:1.7}
 .post h1{font-size:clamp(2.5rem,5.4vw,3.8rem)}
 .post h2{font-size:clamp(1.7rem,3.4vw,2.2rem);margin-top:22px}
@@ -550,5 +544,31 @@ a.card{transition:transform .15s ease,border-color .15s ease}a.card:hover{transf
 @media (max-width:980px){.nav ul{order:3;width:100%;overflow-x:auto;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,#000 82%,transparent);mask-image:linear-gradient(90deg,#000 82%,transparent);padding-right:24px}.nav ul::-webkit-scrollbar{display:none}}
 .faq h2.faq-group{font-family:var(--body);font-size:.78rem;font-weight:600;letter-spacing:.24em;line-height:1.6}
 main{overflow-x:clip}
-.cmp .fine{font-family:var(--body)}
-@media (max-width:600px){.cmp{min-width:0;table-layout:fixed;font-size:.86rem;line-height:1.45}.cmp th,.cmp td{padding:12px 10px;overflow-wrap:break-word}.cmp tbody th{width:auto}.cmp thead th{font-size:1.25rem}}
+
+/* pricing table */
+.pt{width:100%;border-collapse:separate;border-spacing:0;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:26px;overflow:hidden}
+.pt th,.pt td{padding:18px 24px;vertical-align:top;font-weight:400}
+.pt thead th{padding-block:30px 26px;width:38%}.pt .pt-lead{width:24%;vertical-align:bottom}
+.pt h2{font-family:var(--body);font-size:1.25rem;font-weight:600;line-height:1.3;letter-spacing:0;margin-bottom:10px}
+.pt .price{font-family:var(--display);font-size:3rem;line-height:1;margin-bottom:8px}
+.pt .price small{font-family:var(--body);font-size:1rem;font-weight:500;margin-left:4px}
+.pt .bill{margin-block:12px}
+.pt tbody th,.pt tbody td,.pt tfoot td{border-top:1px solid var(--line)}
+.pt tbody th{font-weight:600}.pt tbody td{color:var(--muted)}
+.pt tbody .pt-pro{background:var(--soft);color:var(--ink);font-weight:500}
+.pt thead .pt-pro,.pt tfoot .pt-pro{background:var(--olive);color:var(--on-olive);border-color:var(--olive)}
+.pt .note,.pt .trial,.pt .per{color:color-mix(in srgb,var(--on-olive) 88%,transparent)}.pt .note{font-size:.95rem}
+.pt tfoot td{padding-block:26px 30px}.pt tfoot p{margin-bottom:16px}
+.pt tfoot .pt-pro .btn-primary{background:var(--pop);color:var(--pop-ink)}
+.yes{display:inline-block;width:22px;height:22px;border-radius:50%;background:#6C7B52 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E") no-repeat center/13px;vertical-align:middle}
+@media (max-width:760px){
+ .pt,.pt thead,.pt tbody,.pt tfoot{display:block}
+ .pt tr{display:grid;grid-template-columns:1fr 1fr}
+ .pt .pt-lead{display:none}
+ .pt thead th{width:auto;padding:22px 14px}.pt tbody td{padding:4px 14px 16px;border-top:0;font-size:.95rem;line-height:1.45}
+ .pt tbody th{grid-column:1/-1;padding:14px 14px 4px;background:linear-gradient(90deg,transparent 50%,var(--soft) 50%)}
+ .pt .price{font-size:2.4rem}.pt .price small{font-size:.85rem;margin-left:2px}
+ .pt .bill{display:flex;flex-direction:column;border-radius:18px;align-self:stretch}.pt .bill button{justify-content:center;border-radius:14px;padding:8px 6px;font-size:.82rem;flex-wrap:wrap;gap:2px 6px}
+ .pt tfoot td{padding:22px 14px;display:flex;flex-direction:column;justify-content:space-between}
+ .pt .btn{width:100%;padding:11px 12px;font-size:.88rem;line-height:1.2;gap:8px}.pt .btn svg{flex:none}
+}
